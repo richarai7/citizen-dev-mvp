@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Azure Functions</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        button { padding: 10px 20px; margin: 10px 5px; font-size: 16px; cursor: pointer; }
+        .result { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; white-space: pre-wrap; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Azure Functions Test Page</h1>
+    <p>Make sure <code>func start</code> is running before testing!</p>
+    
+    <h2>Test 1: Hello (GET)</h2>
+    <button onclick="testHello()">Test Hello</button>
+    <button onclick="testHelloWithName()">Test Hello with Name</button>
+    <div id="result1" class="result"></div>
+    
+    <h2>Test 2: Generate Sample CSV (GET)</h2>
+    <button onclick="testGenerateSample()">Generate Sample CSV</button>
+    <div id="result2" class="result"></div>
+    
+    <h2>Test 3: Process CSV (POST)</h2>
+    <button onclick="testProcessCsv()">Process CSV</button>
+    <div id="result3" class="result"></div>
+
+    <script>
+        const baseUrl = 'http://localhost:7071/api';
+
+        async function testHello() {
+            const result = document.getElementById('result1');
+            try {
+                const response = await fetch(`${baseUrl}/hello`);
+                const text = await response.text();
+                result.className = 'result success';
+                result.textContent = `✅ Status: ${response.status}\n\n${text}`;
+            } catch (error) {
+                result.className = 'result error';
+                result.textContent = `❌ Error: ${error.message}\n\nMake sure func start is running!`;
+            }
+        }
+
+        async function testHelloWithName() {
+            const result = document.getElementById('result1');
+            try {
+                const response = await fetch(`${baseUrl}/hello?name=Alice`);
+                const text = await response.text();
+                result.className = 'result success';
+                result.textContent = `✅ Status: ${response.status}\n\n${text}`;
+            } catch (error) {
+                result.className = 'result error';
+                result.textContent = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testGenerateSample() {
+            const result = document.getElementById('result2');
+            try {
+                const response = await fetch(`${baseUrl}/generate_sample`);
+                const text = await response.text();
+                result.className = 'result success';
+                result.textContent = `✅ Status: ${response.status}\n\n${text}`;
+            } catch (error) {
+                result.className = 'result error';
+                result.textContent = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function testProcessCsv() {
+            const result = document.getElementById('result3');
+            const csvData = `id,name,amount
+1,Alice,100
+2,Bob,200
+3,Carol,150
+4,Dave,300
+5,Eve,250`;
+            
+            try {
+                const response = await fetch(`${baseUrl}/process_csv`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/csv'
+                    },
+                    body: csvData
+                });
+                const json = await response.json();
+                result.className = 'result success';
+                result.textContent = `✅ Status: ${response.status}\n\n${JSON.stringify(json, null, 2)}`;
+            } catch (error) {
+                result.className = 'result error';
+                result.textContent = `❌ Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

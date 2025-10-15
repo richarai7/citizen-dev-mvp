@@ -1,0 +1,122 @@
+### Test Azure Functions locally using REST Client extension
+### Install the "REST Client" extension by Huachao Mao in VS Code
+### Click "Send Request" above each request to test
+
+### Test 1: Hello endpoint (GET)
+GET http://localhost:7071/api/hello
+
+###
+
+### Test 2: Hello with name parameter
+GET http://localhost:7071/api/hello?name=Alice
+
+###
+
+### Test 3: Hello with JSON body (POST)
+POST http://localhost:7071/api/hello
+Content-Type: application/json
+
+{
+  "name": "Bob"
+}
+
+###
+
+### Test 4: Generate sample CSV
+GET http://localhost:7071/api/generate_sample
+
+###
+
+### Test 5: Process CSV
+POST http://localhost:7071/api/process_csv
+Content-Type: text/csv
+
+id,name,amount
+1,Alice,100
+2,Bob,200
+3,Carol,150
+
+###
+
+### Test 6: Validate CSV Schema
+POST http://localhost:7071/api/validate_csv_schema
+Content-Type: application/json
+
+{
+  "csv_content": "id,name,amount\n1,Alice,100\n2,Bob,200",
+  "expected_columns": ["id", "name", "amount", "category"],
+  "required_columns": ["id", "name"]
+}
+
+###
+
+### Test 7: Transform CSV (Add tax column and filter)
+POST http://localhost:7071/api/transform_csv
+Content-Type: application/json
+
+{
+  "csv_content": "id,name,amount\n1,Alice,100\n2,Bob,200\n3,Carol,300",
+  "operations": [
+    {
+      "type": "add_column",
+      "name": "tax",
+      "formula": "amount * 0.07"
+    },
+    {
+      "type": "filter",
+      "column": "amount",
+      "operator": ">",
+      "value": 150
+    }
+  ]
+}
+
+###
+
+### Test 8: CSV to JSON (array format)
+POST http://localhost:7071/api/csv_to_json
+Content-Type: text/csv
+
+id,name,amount
+1,Alice,100
+2,Bob,200
+3,Carol,150
+
+###
+
+### Test 9: CSV to JSON (object format)
+POST http://localhost:7071/api/csv_to_json?format=object
+Content-Type: text/csv
+
+id,name,amount
+1,Alice,100
+2,Bob,200
+3,Carol,150
+
+###
+
+### Test 10: Merge two CSVs (inner join)
+POST http://localhost:7071/api/merge_csv
+Content-Type: application/json
+
+{
+  "csv1": "id,name\n1,Alice\n2,Bob\n3,Carol",
+  "csv2": "id,amount,status\n1,100,active\n2,200,active\n4,300,pending",
+  "key_column": "id",
+  "join_type": "inner"
+}
+
+###
+
+### Test 11: Merge two CSVs (left join)
+POST http://localhost:7071/api/merge_csv
+Content-Type: application/json
+
+{
+  "csv1": "id,name\n1,Alice\n2,Bob\n3,Carol",
+  "csv2": "id,amount\n1,100\n2,200",
+  "key_column": "id",
+  "join_type": "left"
+}
+
+###
