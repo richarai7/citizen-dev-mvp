@@ -1,4 +1,10 @@
-from funcapp.helpers.csv_utils import summarize_csv_bytes
+import sys
+from pathlib import Path
+
+# Add parent directory to path so we can import helpers
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from helpers.csv_utils import summarize_csv_bytes
 
 
 def test_empty_bytes():
