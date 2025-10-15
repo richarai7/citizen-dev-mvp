@@ -28,7 +28,8 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: false  # Disabled until Azure resources are created and secrets configured
+    # To enable: Set if to "github.ref == 'refs/heads/main'" and configure secrets
     steps:
       - uses: actions/checkout@v4
       - name: 'Login via Azure CLI'
